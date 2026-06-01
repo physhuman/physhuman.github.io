@@ -325,40 +325,244 @@
 </section>
 
 
+<style>
+  .paper-abstract {
+    display: none;
+    margin-top: 0.4rem;
+    padding: 0.6rem 0.8rem;
+    background: #fff;
+    border-left: 3px solid #c2185b;
+    font-size: 0.88rem;
+    color: #333;
+    line-height: 1.5;
+  }
+  .abstract-toggle {
+    cursor: pointer;
+    color: #c2185b;
+    font-size: 0.82rem;
+    border: 1px solid #c2185b;
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-left: 4px;
+    user-select: none;
+  }
+  .abstract-toggle:hover { background: #fce4ec; }
+  .paper-pdf {
+    color: #1565c0;
+    font-size: 0.82rem;
+    border: 1px solid #1565c0;
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-left: 4px;
+    text-decoration: none;
+  }
+  .paper-pdf:hover { background: #e3f2fd; }
+</style>
+
 <section class="section" id="accepted-papers" style="background-color: #f5f5f5;">
   <div class="container is-max-desktop">
     <h2 class="title is-3">Accepted Papers</h2>
 
     <h3 class="title is-4" style="margin-top: 1.5rem;">Oral Presentations</h3>
     <ul style="list-style: disc; padding-left: 1.5rem;">
-      <li style="margin-bottom: 0.75rem;"><em>Generative Action Tell-Tales: Assessing Human Motion in Synthesized Videos</em>. <span style="color: #555; font-size: 0.9rem;">Xavier Thomas et al.</span> <span style="color: #c2185b;">[Poster #111]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>Disentangled Body-Anchored Gaussians for Controllable Multi-Layered Avatars</em>. <span style="color: #555; font-size: 0.9rem;">Daniel Eskandar et al.</span> <span style="color: #c2185b;">[Poster #111]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>Human Interaction-Aware 3D Reconstruction from a Single Image</em>. <span style="color: #555; font-size: 0.9rem;">Gwanghyun Kim et al.</span> <span style="color: #c2185b;">[Poster #112]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>Physically Plausible Human-Object Interaction Generation via Attribute Classifier Guidance</em>. <span style="color: #555; font-size: 0.9rem;">Kengo Ikeuchi et al.</span> <span style="color: #c2185b;">[Poster #112]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>MMHOI: Modeling Complex 3D Multi-Human Multi-Object Interactions</em>. <span style="color: #555; font-size: 0.9rem;">Kaen Kogashi et al.</span> <span style="color: #c2185b;">[Poster #113]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>Rethinking Graph Convolution for 2D-to-3D Hand Pose Lifting</em>. <span style="color: #555; font-size: 0.9rem;">Chanyoung Kim et al.</span> <span style="color: #c2185b;">[Poster #113]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>Half-Physics: Enabling Kinematic 3D Humans with Physical Interactions</em>. <span style="color: #555; font-size: 0.9rem;">Li Siyao et al.</span> <span style="color: #c2185b;">[Poster #114]</span></li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Generative Action Tell-Tales: Assessing Human Motion in Synthesized Videos</em>.
+        <span style="color: #555; font-size: 0.9rem;">Xavier Thomas et al.</span>
+        <span style="color: #c2185b;">[Poster #111]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Disentangled Body-Anchored Gaussians for Controllable Multi-Layered Avatars</em>.
+        <span style="color: #555; font-size: 0.9rem;">Daniel Eskandar et al.</span>
+        <span style="color: #c2185b;">[Poster #111]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Human Interaction-Aware 3D Reconstruction from a Single Image</em>.
+        <span style="color: #555; font-size: 0.9rem;">Gwanghyun Kim et al.</span>
+        <span style="color: #c2185b;">[Poster #112]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Physically Plausible Human-Object Interaction Generation via Attribute Classifier Guidance</em>.
+        <span style="color: #555; font-size: 0.9rem;">Kengo Ikeuchi et al.</span>
+        <span style="color: #c2185b;">[Poster #112]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>MMHOI: Modeling Complex 3D Multi-Human Multi-Object Interactions</em>.
+        <span style="color: #555; font-size: 0.9rem;">Kaen Kogashi et al.</span>
+        <span style="color: #c2185b;">[Poster #113]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Rethinking Graph Convolution for 2D-to-3D Hand Pose Lifting</em>.
+        <span style="color: #555; font-size: 0.9rem;">Chanyoung Kim et al.</span>
+        <span style="color: #c2185b;">[Poster #113]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Half-Physics: Enabling Kinematic 3D Humans with Physical Interactions</em>.
+        <span style="color: #555; font-size: 0.9rem;">Li Siyao et al.</span>
+        <span style="color: #c2185b;">[Poster #114]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
     </ul>
 
     <h3 class="title is-4" style="margin-top: 2rem;">Poster Presentations</h3>
     <ul style="list-style: disc; padding-left: 1.5rem;">
-      <li style="margin-bottom: 0.75rem;"><em>Beyond Motion Patterns: An Empirical Study of Physical Forces for Human Motion Understanding</em>. <span style="color: #555; font-size: 0.9rem;">Anh Dao et al.</span> <span style="color: #c2185b;">[Poster #114]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>Causal Biomechanical Dependencies for Physically Consistent Locomotion Forecasting</em>. <span style="color: #555; font-size: 0.9rem;">Hui-Yun Deng et al.</span> <span style="color: #c2185b;">[Poster #115]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>Gesture-Aware Pretraining and Token Fusion for 3D Hand Pose Estimation</em>. <span style="color: #555; font-size: 0.9rem;">Rui Hong et al.</span> <span style="color: #c2185b;">[Poster #115]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>GeomHair: Reconstruction of Hair Strands from Colorless 3D Scans</em>. <span style="color: #555; font-size: 0.9rem;">Rachmadio Noval Lazuardi et al.</span> <span style="color: #c2185b;">[Poster #116]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>Beyond MPJPE: A Physics-Based Audit of Monocular 3D Human Pose Estimation</em>. <span style="color: #555; font-size: 0.9rem;">Mujtaba Hasan</span> <span style="color: #c2185b;">[Poster #116]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>How Noisy Poses Break Inverse Dynamics: Analysis and Mitigation for Video-Based Joint Torque Estimation</em>. <span style="color: #555; font-size: 0.9rem;">Donghyun Kim et al.</span> <span style="color: #c2185b;">[Poster #117]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>Vid2Haircut: 3D Strand-Based Hairstyle Reconstruction from Video</em>. <span style="color: #555; font-size: 0.9rem;">Fatma Ben Ayed et al.</span> <span style="color: #c2185b;">[Poster #117]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>From 3D Pose to Prose: Biomechanics-Grounded Vision–Language Coaching</em>. <span style="color: #555; font-size: 0.9rem;">Yuyang Ji et al.</span> <span style="color: #c2185b;">[Poster #118]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>PhysMamba: Selective State Space Models as Learned Articulated Body Simulators</em>. <span style="color: #555; font-size: 0.9rem;">Haochuan Zhang</span> <span style="color: #c2185b;">[Poster #118]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>VideoRun2D Demo: Markerless Body Pose Tracking for Biomechanical Analysis of Running</em>. <span style="color: #555; font-size: 0.9rem;">Luis Felipe Gomez Gomez et al.</span> <span style="color: #c2185b;">[Poster #119]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>Rethinking Diffusion for Generating Text-Based Hand-Object Interaction</em>. <span style="color: #555; font-size: 0.9rem;">Ananya Bal et al.</span> <span style="color: #c2185b;">[Poster #119]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>Better Rigs, Not Bigger Networks: A Body Model Ablation for Gaussian Avatars</em>. <span style="color: #555; font-size: 0.9rem;">Derek Austin</span> <span style="color: #c2185b;">[Poster #120]</span></li>
-      <li style="margin-bottom: 0.75rem;"><em>Footwear as a Challenging Case for Gaussian-based Surface Reconstruction under Sparse Turntable Captures</em>. <span style="color: #555; font-size: 0.9rem;">Shengjie Xia et al.</span> <span style="color: #c2185b;">[Poster #120]</span></li>
-    </ul>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Beyond Motion Patterns: An Empirical Study of Physical Forces for Human Motion Understanding</em>.
+        <span style="color: #555; font-size: 0.9rem;">Anh Dao et al.</span>
+        <span style="color: #c2185b;">[Poster #114]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Causal Biomechanical Dependencies for Physically Consistent Locomotion Forecasting</em>.
+        <span style="color: #555; font-size: 0.9rem;">Hui-Yun Deng et al.</span>
+        <span style="color: #c2185b;">[Poster #115]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Gesture-Aware Pretraining and Token Fusion for 3D Hand Pose Estimation</em>.
+        <span style="color: #555; font-size: 0.9rem;">Rui Hong et al.</span>
+        <span style="color: #c2185b;">[Poster #115]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>GeomHair: Reconstruction of Hair Strands from Colorless 3D Scans</em>.
+        <span style="color: #555; font-size: 0.9rem;">Rachmadio Noval Lazuardi et al.</span>
+        <span style="color: #c2185b;">[Poster #116]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Beyond MPJPE: A Physics-Based Audit of Monocular 3D Human Pose Estimation</em>.
+        <span style="color: #555; font-size: 0.9rem;">Mujtaba Hasan</span>
+        <span style="color: #c2185b;">[Poster #116]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>How Noisy Poses Break Inverse Dynamics: Analysis and Mitigation for Video-Based Joint Torque Estimation</em>.
+        <span style="color: #555; font-size: 0.9rem;">Donghyun Kim et al.</span>
+        <span style="color: #c2185b;">[Poster #117]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Vid2Haircut: 3D Strand-Based Hairstyle Reconstruction from Video</em>.
+        <span style="color: #555; font-size: 0.9rem;">Fatma Ben Ayed et al.</span>
+        <span style="color: #c2185b;">[Poster #117]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>From 3D Pose to Prose: Biomechanics-Grounded Vision–Language Coaching</em>.
+        <span style="color: #555; font-size: 0.9rem;">Yuyang Ji et al.</span>
+        <span style="color: #c2185b;">[Poster #118]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>PhysMamba: Selective State Space Models as Learned Articulated Body Simulators</em>.
+        <span style="color: #555; font-size: 0.9rem;">Haochuan Zhang</span>
+        <span style="color: #c2185b;">[Poster #118]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>VideoRun2D Demo: Markerless Body Pose Tracking for Biomechanical Analysis of Running</em>.
+        <span style="color: #555; font-size: 0.9rem;">Luis Felipe Gomez Gomez et al.</span>
+        <span style="color: #c2185b;">[Poster #119]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Rethinking Diffusion for Generating Text-Based Hand-Object Interaction</em>.
+        <span style="color: #555; font-size: 0.9rem;">Ananya Bal et al.</span>
+        <span style="color: #c2185b;">[Poster #119]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Better Rigs, Not Bigger Networks: A Body Model Ablation for Gaussian Avatars</em>.
+        <span style="color: #555; font-size: 0.9rem;">Derek Austin</span>
+        <span style="color: #c2185b;">[Poster #120]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Footwear as a Challenging Case for Gaussian-based Surface Reconstruction under Sparse Turntable Captures</em>.
+        <span style="color: #555; font-size: 0.9rem;">Shengjie Xia et al.</span>
+        <span style="color: #c2185b;">[Poster #120]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Abstract placeholder — replace with the actual abstract text.</div>
+      </li>
+
     </ul>
   </div>
 </section>
+
+<script>
+  function toggleAbstract(btn) {
+    var abstract = btn.nextElementSibling;
+    var open = abstract.style.display === 'block';
+    abstract.style.display = open ? 'none' : 'block';
+    btn.textContent = open ? '[Abstract ▾]' : '[Abstract ▴]';
+  }
+</script>
 
 
 <section class="section" id="call-for-papers" style="background-color: #f5f5f5;">
