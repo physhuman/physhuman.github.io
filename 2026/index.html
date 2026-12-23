@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="1st PhysHuman: Physically Grounded Human Perception and Modeling Workshop @ CVPR 2026">
+  <meta name="keywords" content="PhysHuman, CVPR 2026, Workshop, Human Modeling, Biomechanics, Physics-informed Vision">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1st PhysHuman Workshop @ CVPR 2026</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/bulma.min.css">
+  <link rel="stylesheet" href="../static/css/index.css">
+  <link rel="icon" href="../static/images/favicon.ico">
+  <script>
+    // Scroll to top on page load/refresh
+    if (history.scrollRestoration) {
+      history.scrollRestoration = 'manual';
+    }
+    window.onbeforeunload = function () {
+      window.scrollTo(0, 0);
+    };
+  </script>
+  <style>
+    /* Hide ClustrMaps globe widget while keeping tracking active */
+    /* Hide the canvas element that renders the globe */
+    canvas[id*="cluster"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      width: 0 !important;
+      height: 0 !important;
+      position: absolute !important;
+      left: -9999px !important;
+    }
+    /* Hide any iframe created by ClustrMaps */
+    iframe[src*="clustrmaps"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      width: 0 !important;
+      height: 0 !important;
+      position: absolute !important;
+      left: -9999px !important;
+    }
+    /* Hide the widget container div */
+    div[id*="cluster"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      width: 0 !important;
+      height: 0 !important;
+      position: absolute !important;
+      left: -9999px !important;
+    }
+    /* Additional catch-all for ClustrMaps elements */
+    [class*="clustrmaps"],
+    [id*="clustrmaps"],
+    a[href*="clustrmaps"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      width: 0 !important;
+      height: 0 !important;
+      position: absolute !important;
+      left: -9999px !important;
+    }
+  </style>
+  <script>
+    // Hide all ClustrMaps elements that might be created dynamically
+    function hideClustrMaps() {
+      // Find all elements that might be related to ClustrMaps
+      const selectors = [
+        'canvas[id*="cluster"]',
+        'iframe[src*="clustrmaps"]',
+        'div[id*="cluster"]',
+        '[class*="clustrmaps"]',
+        '[id*="clustrmaps"]',
+        'a[href*="clustrmaps"]',
+        '#clstr_globe'
+      ];
+
+      selectors.forEach(selector => {
+        document.querySelectorAll(selector).forEach(el => {
+          el.style.display = 'none';
+          el.style.visibility = 'hidden';
+          el.style.opacity = '0';
+          el.style.width = '0';
+          el.style.height = '0';
+          el.style.position = 'absolute';
+          el.style.left = '-9999px';
+        });
+      });
+
+      // Also hide any siblings of the script tag
+      const scriptTag = document.getElementById('clstr_globe');
+      if (scriptTag && scriptTag.nextSibling) {
+        let sibling = scriptTag.nextSibling;
+        while (sibling) {
+          if (sibling.nodeType === 1) { // Element node
+            sibling.style.display = 'none';
+            sibling.style.visibility = 'hidden';
+            sibling.style.opacity = '0';
+            sibling.style.width = '0';
+            sibling.style.height = '0';
+            sibling.style.position = 'absolute';
+            sibling.style.left = '-9999px';
+          }
+          sibling = sibling.nextSibling;
+        }
+      }
+    }
+
+    // Run on page load and periodically to catch late-loading elements
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', hideClustrMaps);
+    } else {
+      hideClustrMaps();
+    }
+
+    // Also run after a short delay to catch dynamically created elements
+    setTimeout(hideClustrMaps, 100);
+    setTimeout(hideClustrMaps, 500);
+    setTimeout(hideClustrMaps, 1000);
+
+    // Set up a MutationObserver to hide elements as they're added
+    const observer = new MutationObserver(hideClustrMaps);
+    observer.observe(document.body || document.documentElement, {
+      childList: true,
+      subtree: true
+    });
+  </script>
+</head>
+<body>
+<div style="background:#2340d9;color:#fff;text-align:center;padding:10px 16px;font-size:15px">This is the 2026 edition. <a href="../" style="color:#fff;text-decoration:underline">Go to PhysHuman 2027</a></div>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="#abstract">Abstract</a>
+      <a class="navbar-item" href="#speakers">Speakers</a>
+      <a class="navbar-item" href="#schedule">Schedule</a>
+      <a class="navbar-item" href="#accepted-papers">Accepted Papers</a>
+      <a class="navbar-item" href="#call-for-papers">Call for Papers</a>
+      <a class="navbar-item" href="#organizers">Organizers</a>
+    </div>
+  </div>
+</nav>
+
+
+<section class="hero hero-with-overlay" id="top" style="background-color: white; background-image: url('../static/images/AI-generated-bg_v2.png'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title" style="color: #004080;">1st PhysHuman @ CVPR 2026</h1>
+          <h2 class="subtitle is-3" style="color: #004080;">Physically Grounded Human Perception and Modeling</h2>
+          <p class="subtitle is-5" style="color: #004080;">
+            <span style="color: #004080;">Workshop • Denver, CO • Half-day • June 4, 2026 • Morning • Room 110</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="abstract">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Abstract</h2>
+    <div class="content has-text-justified">
+      <p>
+        <strong>Overview:</strong> Vision, graphics, and generative models can now reconstruct and synthesize humans with high visual fidelity. However, they rarely model how bodies should move under real-world physical constraints, such as contact, friction, joint limits, muscle effort, ground reaction forces (GRF), and center-of-mass (CoM) dynamics.
+      </p>
+      <p>
+        This workshop brings together computer vision, biomechanics, simulation, sports/rehabilitation, and XR researchers to make these physics quantities first-class targets for learning from video, IMU, and multimodal data. We will discuss datasets, metrics, and toolchains (e.g., <a href="https://opensim.stanford.edu/">OpenSim</a>, <a href="https://mujoco.org/">MuJoCo</a>, <a href="https://sites.google.com/view/myosuite">MyoSuite</a>) that enable benchmarking of physical plausibility, and we will highlight applications in sports, clinical assessment, ergonomics, and safe human–digital interaction.
+      </p>
+    </div>
+
+    <h3 class="title is-4" style="margin-top: 2rem;">Topics</h3>
+    <div class="content has-text-justified">
+      <p>Topics covered in the workshop include but are not limited to:</p>
+      <ul>
+        <li>Vision-based estimation of physical quantities: GRF/CoM, joint torques/moments, and contact/friction states</li>
+        <li>Physically grounded 3D human/body/face modeling, including musculoskeletal and soft-tissue models</li>
+        <li>Modeling human together with wearables, exoskeletons, and footwear as a coupled physical system</li>
+        <li>Physics-based human–object interaction, including contact reasoning, force estimation, and manipulation-aware motion understanding</li>
+        <li>Physics-aware garment and material modeling for dynamic cloth–body interaction</li>
+        <li>Physics-aware motion, pose, and avatar generation with joint limits and energetic priors</li>
+        <li>Aligning simulations (OpenSim, MuJoCo, MyoSuite) with in-the-wild video, IMUs, and RGB-D data</li>
+        <li>Datasets, metrics, and benchmarks for physical plausibility</li>
+        <li>Applications in sports, clinical/rehabilitation assessment, ergonomics, and XR</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="speakers" style="background-color: #f5f5f5;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Keynote Speakers</h2>
+
+    <div class="columns is-multiline is-centered">
+      <!-- Adeli -->
+      <div class="column is-one-third has-text-centered">
+        <a href="http://stanford.edu/~eadeli/">
+          <figure class="image is-150x150" style="margin: 0 auto;">
+            <img src="../static/images/Ehsan03.jpg" alt="Ehsan Adeli" style="border-radius: 50%; object-fit: cover; width: 150px; height: 150px;">
+          </figure>
+        </a>
+        <p class="title is-5" style="margin-top: 1rem;"><a href="http://stanford.edu/~eadeli/">Ehsan Adeli</a></p>
+        <p class="subtitle is-6">Stanford University</p>
+      </div>
+
+      <!-- Damen -->
+      <div class="column is-one-third has-text-centered">
+        <a href="http://dimadamen.github.io">
+          <figure class="image is-150x150" style="margin: 0 auto;">
+            <img src="../static/images/Dima2019_s.jpeg" alt="Dima Damen" style="border-radius: 50%; object-fit: cover; width: 150px; height: 150px;">
+          </figure>
+        </a>
+        <p class="title is-5" style="margin-top: 1rem;"><a href="http://dimadamen.github.io">Dima Damen</a></p>
+        <p class="subtitle is-6">University of Bristol &amp; Google DeepMind</p>
+      </div>
+
+      <!-- Li -->
+      <div class="column is-one-third has-text-centered">
+        <a href="https://people.tamu.edu/~xinli/">
+          <figure class="image is-150x150" style="margin: 0 auto;">
+            <img src="../static/images/XinLi.jpg" alt="Xin (Shane) Li" style="border-radius: 50%; object-fit: cover; width: 150px; height: 150px;">
+          </figure>
+        </a>
+        <p class="title is-5" style="margin-top: 1rem;"><a href="https://people.tamu.edu/~xinli/">Xin (Shane) Li</a></p>
+        <p class="subtitle is-6">Texas A&amp;M University</p>
+      </div>
+
+      <!-- Theobalt -->
+      <div class="column is-one-third has-text-centered">
+        <a href="https://people.mpi-inf.mpg.de/~theobalt/">
+          <figure class="image is-150x150" style="margin: 0 auto;">
+            <img src="../static/images/csm_Christian_Theobalt_stehend_8e992faa52.jpeg" alt="Christian Theobalt" style="border-radius: 50%; object-fit: cover; width: 150px; height: 150px;">
+          </figure>
+        </a>
+        <p class="title is-5" style="margin-top: 1rem;"><a href="https://people.mpi-inf.mpg.de/~theobalt/">Christian Theobalt</a></p>
+        <p class="subtitle is-6">MPI for Informatics</p>
+      </div>
+
+      <!-- Wu -->
+      <div class="column is-one-third has-text-centered">
+        <a href="https://jiajunwu.com">
+          <figure class="image is-150x150" style="margin: 0 auto;">
+            <img src="../static/images/Jiajun_Wu.jpg" alt="Jiajun Wu" style="border-radius: 50%; object-fit: cover; width: 150px; height: 150px;">
+          </figure>
+        </a>
+        <p class="title is-5" style="margin-top: 1rem;"><a href="https://jiajunwu.com">Jiajun Wu</a></p>
+        <p class="subtitle is-6">Stanford University</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="schedule">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Schedule</h2>
+    <p class="has-text-centered" style="margin-bottom: 2rem; color: #666;">
+      Half-Day Workshop — June 4, 2026, Morning Session, Room 110
+    </p>
+
+    <table class="table is-fullwidth is-hoverable">
+      <thead>
+        <tr>
+          <th style="width: 150px;">Time</th>
+          <th>Event</th>
+          <th style="width: 100px;">Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>8:30 - 8:40</strong></td>
+          <td>Opening Remarks</td>
+          <td>10 min</td>
+        </tr>
+        <tr>
+          <td><strong>8:40 - 9:10</strong></td>
+          <td>Keynote 1: Jiajun Wu</td>
+          <td>30 min</td>
+        </tr>
+        <tr>
+          <td><strong>9:10 - 9:40</strong></td>
+          <td>Keynote 2: Xin Li</td>
+          <td>30 min</td>
+        </tr>
+        <tr>
+          <td><strong>9:40 - 10:10</strong></td>
+          <td>Keynote 3: Christian Theobalt</td>
+          <td>30 min</td>
+        </tr>
+        <tr style="background-color: #f0f0f0;">
+          <td><strong>10:10 - 10:20</strong></td>
+          <td>Coffee Break</td>
+          <td>10 min</td>
+        </tr>
+        <tr>
+          <td><strong>10:20 - 10:50</strong></td>
+          <td>Keynote 4: Ehsan Adeli</td>
+          <td>30 min</td>
+        </tr>
+        <tr>
+          <td><strong>10:50 - 11:20</strong></td>
+          <td>Keynote 5: Dima Damen</td>
+          <td>30 min</td>
+        </tr>
+        <tr>
+          <td><strong>11:20 - 12:00</strong></td>
+          <td>Spotlight Oral Presentation</td>
+          <td>40 min</td>
+        </tr>
+        <tr style="background-color: #f0f0f0;">
+          <td><strong>12:00 - 12:50</strong></td>
+          <td>Poster Session</td>
+          <td>50 min</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<style>
+  .paper-abstract {
+    display: none;
+    margin-top: 0.4rem;
+    padding: 0.6rem 0.8rem;
+    background: #fff;
+    border-left: 3px solid #c2185b;
+    font-size: 0.88rem;
+    color: #333;
+    line-height: 1.5;
+  }
+  .abstract-toggle {
+    cursor: pointer;
+    color: #c2185b;
+    font-size: 0.82rem;
+    border: 1px solid #c2185b;
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-left: 4px;
+    user-select: none;
+  }
+  .abstract-toggle:hover { background: #fce4ec; }
+  .paper-pdf {
+    color: #1565c0;
+    font-size: 0.82rem;
+    border: 1px solid #1565c0;
+    border-radius: 3px;
+    padding: 1px 6px;
+    margin-left: 4px;
+    text-decoration: none;
+  }
+  .paper-pdf:hover { background: #e3f2fd; }
+</style>
+
+<section class="section" id="accepted-papers" style="background-color: #f5f5f5;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Accepted Papers</h2>
+
+    <h3 class="title is-4" style="margin-top: 1.5rem;">Oral Presentations</h3>
+    <ul style="list-style: disc; padding-left: 1.5rem;">
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Generative Action Tell-Tales: Assessing Human Motion in Synthesized Videos</em>.
+        <span style="color: #555; font-size: 0.9rem;">Xavier Thomas et al.</span>
+        <span style="color: #c2185b;">[Poster #111]</span>
+        <a class="paper-pdf" href="https://drive.google.com/file/d/1YlvdBGQG2usuhlM5CiXVHLkSX_5tP4WH/view" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Despite rapid advances in video generative models, robust metrics for evaluating visual and temporal correctness of complex human actions remain elusive. Critically, existing pure-vision encoders and Multimodal Large Language Models (MLLMs) are strongly appearance-biased, lack temporal understanding, and thus struggle to discern intricate motion dynamics and anatomical implausibilities in generated videos. We tackle this gap by introducing a novel evaluation metric derived from a learned latent space of real-world human actions. Through extensive experiments, we show that our metric achieves substantial improvement of more than 68% compared to existing state-of-the-art methods on our benchmark.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Disentangled Body-Anchored Gaussians for Controllable Multi-Layered Avatars</em>.
+        <span style="color: #555; font-size: 0.9rem;">Daniel Eskandar et al.</span>
+        <span style="color: #c2185b;">[Poster #111]</span>
+        <a class="paper-pdf" href="https://openaccess.thecvf.com/content/CVPR2026W/PhysHuman/papers/Eskandar_DAMA_Disentangled_Body-Anchored_Gaussians_for_Controllable_Multi-Layered_Avatars_CVPRW_2026_paper.pdf" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Existing 3D clothed avatar reconstruction methods achieve high visual fidelity but ignore geometric structure and physical plausibility. They either model clothed humans as a single deformable surface or attempt garment disentanglement without enforcing geometric constraints, resulting in ambiguous garment boundaries and no control over stacking or layer ordering. To address these limitations, we introduce DAMA (Disentangled body-Anchored Multi-layered Avatars), a 3D avatar reconstruction method that produces physically plausible clothed avatars through a dedicated representation and reconstruction method. At the representation level, we bind Gaussian splats to SMPL-X faces using barycentric in-plane coordinates and a positive normal offset. Based on this parameterization, the reconstruction method lifts 2D segmentations to body-anchored Gaussians, refines layers using topology-guided correction, and jointly optimizes geometry and appearance. DAMA is the first Gaussian avatar reconstruction method from multi-view images to achieve physically plausible layering, clean garment separation, and explicit stacking control. On the full 4D-DRESS dataset (82 scans), it achieves state-of-the-art performance in geometry reconstruction, garment separation, penetration rate, and penetration depth. The representation further supports user-defined garment reordering and fast conversion of body-conforming garments to simulation-ready meshes.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Human Interaction-Aware 3D Reconstruction from a Single Image</em>.
+        <span style="color: #555; font-size: 0.9rem;">Gwanghyun Kim et al.</span>
+        <span style="color: #c2185b;">[Poster #112]</span>
+        <a class="paper-pdf" href="https://drive.google.com/file/d/1RVbAU6vAlJmtprrj6f42_JYUu_ezBkZs/view" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Reconstructing textured 3D human models from a single image is fundamental for AR/VR and digital human applications. However, existing methods mostly focus on single individuals and thus fail in multi-human scenes, where naive composition leads to artifacts such as unrealistic overlaps, missing geometry in occluded regions, and distorted interactions. To address this, we propose HUG3D, a holistic framework that explicitly models both group- and instance-level information. To mitigate perspective-induced geometric distortions, we first transform the input into a canonical orthographic space. Then Human Group-Instance Multi-View Diffusion (HUG-MVD) generates complete multi-view normals and images by jointly modeling individuals and group context. Subsequently, the Human Group-Instance Geometric Reconstruction (HUG-GR) module optimizes the geometry by leveraging physics-based interaction priors to accurately model inter-human contact, followed by high-fidelity texture reconstruction. Extensive experiments show that HUG3D significantly outperforms prior methods, producing physically plausible, high-fidelity 3D reconstructions of interacting people from a single image.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Physically Plausible Human-Object Interaction Generation via Attribute Classifier Guidance</em>.
+        <span style="color: #555; font-size: 0.9rem;">Kengo Ikeuchi et al.</span>
+        <span style="color: #c2185b;">[Poster #112]</span>
+        <a class="paper-pdf" href="https://drive.google.com/file/d/1u46orvjZj2ySK3rUJKAzSLE21R1NxdxF/view" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Human motion during daily interactions is inherently shaped by physical attributes such as mass, friction, and fragility. While the field of human motion modeling has advanced with recent motion diffusion models, particularly in human-object interactions, these models rely solely on surface-level geometry and often fail to account for underlying physical responses. Critically, variations in mass lead to a wide range of dynamic behaviors, a factor that remains underexplored in existing studies. To address this, we propose Attribute Classifier Guidance, a plug-and-play framework that adapts large pre-trained motion diffusion models for physical-attribute-aware synthesis. Specifically, our approach steers the diffusion sampling process using the gradients of a lightweight, attribute-specific classifier. We validate our framework on object mass by analyzing mass-sensitive kinematics on existing datasets, using pelvis height to reflect center-of-mass shifts and spine lean angle to measure postural counterbalancing. Our experiments demonstrate that our approach improves physical realism, such as promoting more upright postures for lighter objects, while maintaining competitive overall generation quality.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>MMHOI: Modeling Complex 3D Multi-Human Multi-Object Interactions</em>.
+        <span style="color: #555; font-size: 0.9rem;">Kaen Kogashi et al.</span>
+        <span style="color: #c2185b;">[Poster #113]</span>
+        <a class="paper-pdf" href="https://drive.google.com/file/d/1xewYoiJP3FIXLdbecjyQ-jOpbbXMr0iI/view" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Real-world scenes often feature multiple humans interacting with multiple objects in ways that are causal, goal-oriented, or cooperative. Yet existing 3D human-object interaction (HOI) benchmarks consider only a fraction of these complex interactions. To close this gap, we present MMHOI — a large-scale, Multi-human Multi-object Interaction dataset consisting of images from 12 everyday scenarios. MMHOI offers complete 3D shape and pose annotations for every person and object, along with labels for 78 action categories and 14 interaction-specific body parts, providing a comprehensive testbed for next-generation HOI research. We evaluate MMHOI against state-of-the-art methods for multi-human reconstruction and single human–object interaction prediction, clearly highlighting the performance gap that our dataset introduces. The MMHOI dataset is made publicly available.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Rethinking Graph Convolution for 2D-to-3D Hand Pose Lifting</em>.
+        <span style="color: #555; font-size: 0.9rem;">Chanyoung Kim et al.</span>
+        <span style="color: #c2185b;">[Poster #113]</span>
+        <a class="paper-pdf" href="https://drive.google.com/file/d/1-v0VUVOgEGc4L3r4Fshygtf3oG9TSwhV/view" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Graph convolutional networks (GCNs) are widely used for 3D hand pose estimation, where the hand skeleton is encoded as a fixed adjacency graph. We revisit whether this is the most effective way to incorporate hand topology in 2D-to-3D lifting. In this paper, we perform controlled, parameter-matched ablations on the FPHA benchmark and show that standard multi-head self-attention consistently outperforms GCN baselines. Even when the GCN is strengthened with multi-hop adjacency and matched parameter count, self-attention reduces MPJPE from 12.36 mm to 10.09 mm. A skeleton-constrained graph attention network recovers most of this gap, indicating that input-dependent aggregation is a major source of improvement, while fully connected attention yields additional gains. We further show that hand topology is most effective when introduced as a soft structural prior through graph-distance positional encoding, rather than as a hard adjacency constraint. These results suggest that, for hand pose lifting, adaptive spatial attention is a more effective inductive bias than fixed graph convolution.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Half-Physics: Enabling Kinematic 3D Humans with Physical Interactions</em>.
+        <span style="color: #555; font-size: 0.9rem;">Li Siyao et al.</span>
+        <span style="color: #c2185b;">[Poster #114]</span>
+        <a class="paper-pdf" href="https://drive.google.com/file/d/1JgaNee7sjagAEfXq4VVK6OigUR-dNeuH/view" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">While general-purpose 3D human models (e.g., SMPL-X) efficiently represent accurate human shape and pose, they lack the ability to physically interact with the environment due to their kinematic nature. We introduce a novel "half-physics" mechanism that transforms kinematic 3D motion into a physics simulation, maintaining kinematic control over SMPL-X poses while ensuring physically plausible interactions with scenes and objects. Unlike reinforcement learning-based methods, which demand extensive training, our method is learning-free, generalizes to any body shape and motion, and operates in real time. Experiments on human-scene and human-object interaction benchmarks demonstrate that half physics completely eliminates penetration and enables diverse, physically plausible interactions while preserving kinematic fidelity.</div>
+      </li>
+
+    </ul>
+
+    <h3 class="title is-4" style="margin-top: 2rem;">Poster Presentations</h3>
+    <ul style="list-style: disc; padding-left: 1.5rem;">
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Beyond Motion Patterns: An Empirical Study of Physical Forces for Human Motion Understanding</em>.
+        <span style="color: #555; font-size: 0.9rem;">Anh Dao et al.</span>
+        <span style="color: #c2185b;">[Poster #114]</span>
+        <a class="paper-pdf" href="https://openaccess.thecvf.com/content/CVPR2026W/PhysHuman/papers/Dao_Beyond_Motion_Patterns_An_Empirical_Study_of_Physical_Forces_for_CVPRW_2026_paper.pdf" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Human motion understanding has advanced rapidly through vision-based progress in recognition, tracking, and captioning. Yet most existing methods rely on appearance and kinematics, overlooking physical cues such as joint actuation forces that are fundamental in biomechanics. In this work, we revisit motion understanding from a physics perspective and ask a focused question: do physically inferred forces provide complementary information, and under what conditions? To answer this, we augment established baselines with inferred force signals and evaluate their effects across three major tasks: gait recognition, action recognition, and fine-grained video captioning. Across 8 benchmarks, incorporating forces yields consistent performance gains; for example, on CASIA-B, Rank-1 gait recognition accuracy improved from 89.52% to 90.39% (+0.87), with larger gain observed under challenging conditions: +2.7% when wearing a coat and +3.0% at the side view. In action recognition, CTR-GCN achieved +2.00% on Penn Action, while high-exertion classes like punching/slapping improved by +6.96%. Our findings suggest that force cues encode complementary information beyond visual and kinematic features, establishing a clear empirical foundation for future research on incorporating physical forces for human motion understanding.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Causal Biomechanical Dependencies for Physically Consistent Locomotion Forecasting</em>.
+        <span style="color: #555; font-size: 0.9rem;">Hui-Yun Deng et al.</span>
+        <span style="color: #c2185b;">[Poster #115]</span>
+        <a class="paper-pdf" href="https://drive.google.com/file/d/1g5PY3uyGUC0XY_0QoRRwURhsVst_4wvG/view" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Human motion prediction often lacks physical plausibility and degrades under cross-dataset setting. Focusing on human locomotion, we propose an approach that incorporates musculoskeletal dynamics via PCMCI-based causal discovery. By identifying phase-specific dependencies between muscle activations and joint moments in walking motions, we inject physical inductive biases into a spatio-temporal Transformer. Experiments show that PCMCI-guided supervision improves skeletal consistency and stability over direct regression. Counterfactual tests further demonstrate that these causal priors maintain global coordination under perturbations. These results suggest that capturing transferable physical dependencies is essential for biologically plausible motion forecasting.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Gesture-Aware Pretraining and Token Fusion for 3D Hand Pose Estimation</em>.
+        <span style="color: #555; font-size: 0.9rem;">Rui Hong et al.</span>
+        <span style="color: #c2185b;">[Poster #115]</span>
+        <a class="paper-pdf" href="https://drive.google.com/file/d/1o7_xtWMYU_2gpmdhjqwZOLwY4JAStwKa/view" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Estimating 3D hand pose from monocular RGB images is fundamental for applications in AR/VR, human–computer interaction, and sign language understanding. In this work we focus on a scenario where a discrete set of gesture labels is available and show that gesture semantics can serve as a powerful inductive bias for 3D pose estimation. We present a two-stage framework: gesture-aware pretraining that learns an informative embedding space using coarse and fine gesture labels from InterHand2.6M, followed by a per-joint token Transformer guided by gesture embeddings as intermediate representations for final regression of MANO hand parameters. Training is driven by a layered objective over parameters, joints, and structural constraints. Experiments on InterHand2.6M demonstrate that gesture-aware pretraining consistently improves single-hand accuracy over the state-of-the-art EANet baseline, and that the benefit transfers across architectures without any modification.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>GeomHair: Reconstruction of Hair Strands from Colorless 3D Scans</em>.
+        <span style="color: #555; font-size: 0.9rem;">Rachmadio Noval Lazuardi et al.</span>
+        <span style="color: #c2185b;">[Poster #116]</span>
+        <a class="paper-pdf" href="https://openaccess.thecvf.com/content/CVPR2026W/PhysHuman/papers/Lazuardi_GeomHair_Reconstruction_of_Hair_Strands_from_Colorless_3D_Scans_CVPRW_2026_paper.pdf" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">We propose a novel method that reconstructs hair strands directly from colorless 3D scans by leveraging multi-modal hair orientation extraction. Hair strand reconstruction is a fundamental problem in computer vision and graphics, essential for high-fidelity digital avatar synthesis, animation, and AR/VR applications. However, accurately recovering hair strands from raw scan data remains challenging due to the complex and fine-grained structure of human hair, and none of the existing methods operate on colorless 3D geometry alone. To address this gap, our method directly identifies sharp surface features on the scan and estimates strand orientation using a neural 2D line detector applied to the renderings of scan shading. Additionally, we incorporate a diffusion prior trained on a diverse set of synthetic hair scans, refined with a noise schedule, and adapted to the reconstructed contents via a scan-specific text prompt. We demonstrate that this combination of supervision signals enables accurate reconstruction of both simple and intricate hairstyles from geometry alone. By enabling strand extraction from 3D scans, we compile Strands400, the largest publicly available dataset of hair strands with detailed surface geometry extracted from real-world data, comprising reconstructions from 400 subjects' scans. Strands400 enables training data-driven generative models for downstream tasks such as image-to-strands and text-to-strands. Moreover, our method applies to designer mesh assets, supporting a practical CG workflow where artists model hair as meshes and need strand-level representations for simulation and rendering. All code and data will be released for research purposes.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Beyond MPJPE: A Physics-Based Audit of Monocular 3D Human Pose Estimation</em>.
+        <span style="color: #555; font-size: 0.9rem;">Mujtaba Hasan</span>
+        <span style="color: #c2185b;">[Poster #116]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Monocular 3D human pose estimation has advanced rapidly, with methods achieving increasingly low Mean Per-Joint Position Error (MPJPE) on standard benchmarks. However, MPJPE measures only geometric accuracy and is agnostic to whether the estimated motion is physically plausible—a property critical for downstream applications such as character animation, biomechanical analysis, and augmented reality. We introduce PHYSSCORE, a training-free composite metric comprising six physics-based sub-metrics: foot skating, ground penetration, temporal smoothness, joint angle limit violations, self-penetration, and center-of-mass stability. PHYSSCORE operates directly on estimated SMPL joint positions and requires no ground truth. We conduct a systematic audit of six state-of-the-art monocular methods on the 3DPW benchmark, including real outputs from WHAM, HybrIK, and PARE. Our analysis reveals that MPJPE and PHYSSCORE are only weakly correlated (Spearman ρ=0.37), with significant rank reversals: the temporal method WHAM ranks 3rd in MPJPE but 1st in physical plausibility. We further show that simple physics-aware post-processing—joint-limit clamping, temporal smoothing, and ground-plane correction—consistently improves PHYSSCORE across all methods. We release PHYSSCORE as an open-source evaluation tool to complement geometric metrics.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>How Noisy Poses Break Inverse Dynamics: Analysis and Mitigation for Video-Based Joint Torque Estimation</em>.
+        <span style="color: #555; font-size: 0.9rem;">Donghyun Kim et al.</span>
+        <span style="color: #c2185b;">[Poster #117]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Recent advances in monocular 3D human pose estimation enable accurate body tracking from video. However, translating these kinematic estimates into physical quantities, such as joint torques, remains challenging due to noise amplification through inverse dynamics. In this work, we provide a systematic analysis of how pose estimation noise propagates through the inverse dynamics pipeline. We present three key findings: (1) pose noise is amplified by approximately 1000× when computing joint torques via numerical differentiation, (2) proximal joints (spine, hips) are up to 10× more sensitive to noise than distal joints (wrists, hands), and (3) low-pass filtering before differentiation substantially reduces this amplification. To enable this analysis, we develop SMPL-Dynamics, a fully differentiable inverse dynamics module for the SMPL body model that requires no external physics simulators. Our module supports end-to-end gradient computation, and we demonstrate this through differentiable pose refinement, which reduces torque error by 93% with negligible change in pose.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Vid2Haircut: 3D Strand-Based Hairstyle Reconstruction from Video</em>.
+        <span style="color: #555; font-size: 0.9rem;">Fatma Ben Ayed et al.</span>
+        <span style="color: #c2185b;">[Poster #117]</span>
+        <a class="paper-pdf" href="https://drive.google.com/file/d/1XYexKqp0iYyln29M_j_ADVa2LdiOqoVr/view" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">We present Vid2Haircut, a method for 3D strand-based hair reconstruction from monocular videos with natural head motion. While multi-view approaches achieve high-fidelity results, they require controlled capture setups, and single-image methods suffer from occlusion ambiguities, particularly in unseen regions such as the back of the head. Recent monocular video methods improve reconstruction by leveraging learned priors, but may struggle under natural head motion. Our approach reconstructs accurate geometry from a short monocular video by leveraging viewpoint variations induced by natural head motion to resolve occlusions. Specifically, we extend a learned hair prior to a multi-frame setting by jointly optimizing a shared, scalp-aligned canonical hair representation across key frames. To accommodate hair motion during capture, we incorporate a deformation MLP that predicts residual strand offsets, preventing frame-specific deformations from being absorbed into the canonical hairstyle. Additionally, we stabilize the reconstruction of poorly observed regions using visibility-aware updates and neighboring-strand smoothness constraints. Experiments on synthetic and real data demonstrate improved back-view consistency, scalp attachment, and overall reconstruction quality compared to state-of-the-art baselines, while requiring only casual monocular video as input.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>From 3D Pose to Prose: Biomechanics-Grounded Vision–Language Coaching</em>.
+        <span style="color: #555; font-size: 0.9rem;">Yuyang Ji et al.</span>
+        <span style="color: #c2185b;">[Poster #118]</span>
+        <a class="paper-pdf" href="https://openaccess.thecvf.com/content/CVPR2026/papers/Ji_From_3D_Pose_to_Prose_Biomechanics-Grounded_Vision-Language_Coaching_CVPR_2026_paper.pdf" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">We present BioCoach, a biomechanics-grounded vision–language framework for streaming fitness coaching. BioCoach fuses visual cues and 3D skeletal kinematics through a three-stage pipeline: exercise-specific degree-of-freedom selection, structured biomechanical context generation, and vision–biomechanics conditioned feedback generation. This design enables precise, personalized, and interpretable coaching by grounding language generation in explicit morphometrics, motion cycles, and biomechanical constraints. We also create QEVD-bio-fit-coach, a biomechanics-oriented extension of QEVD-fit-coach, and introduce a biomechanics-aware LLM judge metric. BioCoach achieves strong gains on QEVD-bio-fit-coach across lexical and judgment metrics while preserving temporal triggering, and also improves text quality and correctness on the original QEVD-fit-coach with near-parity timing.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>PhysMamba: Selective State Space Models as Learned Articulated Body Simulators</em>.
+        <span style="color: #555; font-size: 0.9rem;">Haochuan Zhang</span>
+        <span style="color: #c2185b;">[Poster #118]</span>
+        <a class="paper-pdf" href="https://drive.google.com/file/d/1tU1UdaxpQrPiuyMlEWvxmOFlCbIcSMHB/view" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">We introduce PhysMamba, a learned articulated body simulator based on selective state space models (SSMs). PhysMamba predicts next-frame full-body state from position, rotation, and joint-action history, without velocity inputs. It is the first learned articulated body simulator built on a selective SSM backbone, whose recurrent hidden state provides adaptive temporal memory across varying dynamics regimes. We show that from-scratch rollout training achieves the best accuracy-stability tradeoff (s₁₀ = 43 mm, 2/50 diverged), while a two-stage teacher-forcing-to-rollout recipe stabilizes GRU but fails for Mamba2 due to gradient instability in selective state transitions under BPTT — an open challenge for SSM-based simulators. With CUDA graph compilation, Mamba2 reaches 0.107 ms per frame (9,334 FPS) on an H100 GPU, within 1.1× of GRU's un-compiled throughput, adding under 1% latency to a 30 Hz HMR pipeline and enabling integration as a differentiable physics module for video-based mesh recovery.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>VideoRun2D Demo: Markerless Body Pose Tracking for Biomechanical Analysis of Running</em>.
+        <span style="color: #555; font-size: 0.9rem;">Luis Felipe Gomez Gomez et al.</span>
+        <span style="color: #c2185b;">[Poster #119]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Human pose estimation has advanced significantly due to the development of deep learning models, increased data availability, and improved computing resources. These developments have led to highly accurate body tracking systems with direct applications in sports analysis and performance evaluation. The VideoRun2D Demo performs a biomechanical analysis during sprints using different human pose estimators. The proposed framework was evaluated using human pose trackers and expert manual annotations. The tested framework uses 314 sprints from 44 professional runners, focusing on two key joint angles in sprint biomechanics: hip flexion and extension, knee flexion and extension, and a post-processing module for outlier detection. The tested results demonstrate that the average root-mean-square errors range from 11.46° to 5.83° for the best trackers. When integrated with the post-processing modules, these errors can be reduced to 9.87° and 5.30°, respectively. The VideoRun2D Demo findings suggest that human pose-tracking approaches can be valuable resources for the biomechanical analysis of running.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Rethinking Diffusion for Generating Text-Based Hand-Object Interaction</em>.
+        <span style="color: #555; font-size: 0.9rem;">Ananya Bal et al.</span>
+        <span style="color: #c2185b;">[Poster #119]</span>
+        <a class="paper-pdf" href="https://drive.google.com/file/d/1aI8JeP5md6kvS4TWGWkwW8EkFbEGdNQf/view" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Text-conditioned generation of 3D dexterous hand-object interaction (HOI) should produce smooth, physically plausible trajectories while also supporting variable-length synthesis, compositional sequencing, motion completion and infilling, and reliable sequence termination. Existing diffusion-based HOI methods operate well in continuous spaces, but are typically trained only for atomic text-to-motion generation and require motion length to be specified a-priori. In contrast, autoregressive approaches built on vector-quantized motion tokens naturally handle variable-length generation and additional objectives, but discretizing continuous motion introduces information loss that can hurt motion quality and diversity. We address this gap by proposing the first framework for Masked Autoregression with Diffusion for HOI generation. Our method encodes hand and object motions into a continuous latent space, then uses a masked autoregressive transformer to predict conditioning features for a flow-matching head. This unification preserves the flexibility of autoregressive generation while maintaining the benefits of continuous motion modeling. As a result, a single training objective enables atomic and composite motion generation, conditioned completion and infilling, and End-of-Motion (EOM) prediction.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Better Rigs, Not Bigger Networks: A Body Model Ablation for Gaussian Avatars</em>.
+        <span style="color: #555; font-size: 0.9rem;">Derek Austin</span>
+        <span style="color: #c2185b;">[Poster #120]</span>
+        <a class="paper-pdf" href="https://drive.google.com/file/d/1OB-Ea-KxRUOxrBmOu5E9fwTtXj6i-UwN/view" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Recent 3D Gaussian splatting methods built atop SMPL achieve remarkable visual fidelity while continually increasing the complexity of the overall training architecture. We demonstrate that much of this complexity is unnecessary: by replacing SMPL with the Momentum Human Rig (MHR), estimated via SAM-3D-Body, a minimal pipeline with no learned deformations or pose-dependent corrections achieves the highest reported PSNR and competitive or superior LPIPS and SSIM on PeopleSnapshot and ZJU-MoCap. To disentangle pose estimation quality from body model representational capacity, we perform two controlled ablations: translating SAM-3D-Body meshes to SMPL-X, and translating the original dataset's SMPL poses into MHR — both retrained under identical conditions. These ablations confirm that body model expressiveness has been a primary bottleneck in avatar reconstruction, with both mesh representational capacity and pose estimation quality contributing meaningfully to the full pipeline's gains.</div>
+      </li>
+
+      <li style="margin-bottom: 0.75rem;">
+        <em>Footwear as a Challenging Case for Gaussian-based Surface Reconstruction under Sparse Turntable Captures</em>.
+        <span style="color: #555; font-size: 0.9rem;">Shengjie Xia et al.</span>
+        <span style="color: #c2185b;">[Poster #120]</span>
+        <a class="paper-pdf" href="#" target="_blank">[PDF]</a>
+        <span class="abstract-toggle" onclick="toggleAbstract(this)">[Abstract ▾]</span>
+        <div class="paper-abstract">Accurate footwear geometry is important for physically grounded human modeling, yet current reconstruction pipelines are rarely evaluated on footwear-specific failure modes. We present a pilot study of Gaussian-based surface reconstruction on a self-curated footwear capture corpus collected under sparse horizontal turntable views. Across representative pipelines, we observe recurring failures including silhouette leakage, outsole over-smoothing, unstable mesh extraction in weakly observed regions, and incomplete recovery of thin or partially open structures such as tongue-lace connections and boot shafts. These issues are especially pronounced because underside and top-opening regions are systematically under-observed in our capture setting. We therefore compare task-aligned Gaussian-based baselines under a unified preprocessing pipeline and introduce a lightweight footwear-aware recipe consisting of foreground-aware supervision, silhouette-consistent TSDF fusion, and UDF-guided geometric regularization. The proposed design is simple to integrate into existing pipelines and improves mesh cleanliness and local geometric stability in challenging shoe regions. Our results suggest that footwear should be treated as a distinct challenge case in reconstruction benchmarks for physically grounded human modeling.</div>
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+<script>
+  function toggleAbstract(btn) {
+    var abstract = btn.nextElementSibling;
+    var open = abstract.style.display === 'block';
+    abstract.style.display = open ? 'none' : 'block';
+    btn.textContent = open ? '[Abstract ▾]' : '[Abstract ▴]';
+  }
+</script>
+
+
+<section class="section" id="call-for-papers" style="background-color: #f5f5f5;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Call for Papers</h2>
+    
+    <div class="content has-text-justified">
+      <p>
+        We invite both short (up to 4 pages) and long (up to 8 pages) paper submissions, excluding references and supplementary materials. Submissions must follow the <a href="https://cvpr.thecvf.com/">CVPR 2026</a> template. Authors should use the CVPR LaTeX style provided on the main website, available <a href="https://github.com/cvpr-org/author-kit/archive/refs/tags/CVPR2026-v1(latex).zip">here</a>. All papers will be subject to a double-blind review process.
+      </p>
+
+      <ul>
+        <li><strong>Full papers (archival):</strong> Up to 8 pages excluding references, for inclusion in CVPR 2026 workshop proceedings.</li>
+        <li><strong>Short papers (non-archival):</strong> Up to 4 pages for work-in-progress, negative results, or demos.</li>
+      </ul>
+
+      <p>
+        All accepted papers will be presented as posters, with selected papers featured as spotlight talks.
+      </p>
+    </div>
+
+    <h3 class="title is-4" style="margin-top: 2rem;">Important Dates</h3>
+    <table class="table is-fullwidth">
+      <tbody>
+        <tr>
+          <td><s><strong>Submission Opens</strong></s></td>
+          <td><s>January 15</s></td>
+        </tr>
+        <tr>
+          <td><s><strong>Submission Deadline (8-page papers)</strong></s></td>
+          <td><s>March 17, 2026 (Anywhere on Earth)</s></td>
+        </tr>
+        <tr>
+          <td><s><strong>Submission Deadline (4-page papers)</strong></s></td>
+          <td><s>April 15, 2026 (Anywhere on Earth)</s></td>
+        </tr>
+        <tr>
+          <td><s><strong>Author Notification (8-page papers)</strong></s></td>
+          <td><s>March 25, 2026 (Anywhere on Earth)</s></td>
+        </tr>
+        <tr>
+          <td><s><strong>Author Notification (4-page papers)</strong></s></td>
+          <td><s>TBD</s></td>
+        </tr>
+        <tr>
+          <td><s><strong>Camera-Ready</strong></s></td>
+          <td><s>April 10, 2026 (Anywhere on Earth)</s></td>
+        </tr>
+        <tr>
+          <td><strong>Workshop Date</strong></td>
+          <td>June 4, 2026 (Morning, Room 110)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="is-size-7" style="color: #666;">All deadlines are 11:59 PM Pacific Time.</p>
+
+    <p style="margin-top: 1.5rem;"><strong>Submission Portal:</strong> <a href="https://openreview.net/group?id=thecvf.com/CVPR/2026/Workshop/PhysHuman" target="_blank">OpenReview</a></p>
+  </div>
+</section>
+
+
+<section class="section" id="organizers">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Organizers</h2>
+    
+    <!-- First Row: Feng Liu, Youngjoong Kwon, Cheng Zhang, Chaitanya Patel -->
+    <div class="columns is-centered">
+      <div class="column is-one-quarter has-text-centered">
+        <a href="https://liufeng2915.github.io">
+          <figure class="image is-150x150" style="margin: 0 auto;">
+            <img src="../static/images/feng_liu.jpg" alt="Feng Liu" style="border-radius: 50%; object-fit: cover; width: 150px; height: 150px;">
+          </figure>
+        </a>
+        <p class="title is-5" style="margin-top: 1rem;"><a href="https://liufeng2915.github.io">Feng Liu</a></p>
+        <p class="subtitle is-6">Drexel University</p>
+      </div>
+
+      <div class="column is-one-quarter has-text-centered">
+        <a href="https://youngjoongunc.github.io">
+          <figure class="image is-150x150" style="margin: 0 auto;">
+            <img src="../static/images/Youngjoong_Kwon.jpg" alt="Youngjoong Kwon" style="border-radius: 50%; object-fit: cover; width: 150px; height: 150px;">
+          </figure>
+        </a>
+        <p class="title is-5" style="margin-top: 1rem;"><a href="https://youngjoongunc.github.io">Youngjoong Kwon</a></p>
+        <p class="subtitle is-6">Emory University</p>
+      </div>
+
+      <div class="column is-one-quarter has-text-centered">
+        <a href="https://czhang0528.github.io">
+          <figure class="image is-150x150" style="margin: 0 auto;">
+            <img src="../static/images/cheng_zhang.jpeg" alt="Cheng Zhang" style="border-radius: 50%; object-fit: cover; width: 150px; height: 150px;">
+          </figure>
+        </a>
+        <p class="title is-5" style="margin-top: 1rem;"><a href="https://czhang0528.github.io">Cheng Zhang</a></p>
+        <p class="subtitle is-6">Texas A&M University</p>
+      </div>
+
+      <div class="column is-one-quarter has-text-centered">
+        <a href="https://chaitanya100100.github.io/">
+          <figure class="image is-150x150" style="margin: 0 auto;">
+            <img src="../static/images/chaitanya_patel.jpg" alt="Chaitanya Patel" style="border-radius: 50%; object-fit: cover; width: 150px; height: 150px;">
+          </figure>
+        </a>
+        <p class="title is-5" style="margin-top: 1rem;"><a href="https://chaitanya100100.github.io/">Chaitanya Patel</a></p>
+        <p class="subtitle is-6">Stanford University</p>
+      </div>
+    </div>
+
+    <!-- Second Row: Thabo Beeler, Jun Liu, Xiaoming Liu, Fernando De La Torre -->
+    <div class="columns is-centered">
+      <div class="column is-one-quarter has-text-centered">
+        <a href="https://thabobeeler.com">
+          <figure class="image is-150x150" style="margin: 0 auto;">
+            <img src="../static/images/thabo_stormtroopers.jpg" alt="Thabo Beeler" style="border-radius: 50%; object-fit: cover; width: 150px; height: 150px;">
+          </figure>
+        </a>
+        <p class="title is-5" style="margin-top: 1rem;"><a href="https://thabobeeler.com">Thabo Beeler</a></p>
+        <p class="subtitle is-6">Google</p>
+      </div>
+
+      <div class="column is-one-quarter has-text-centered">
+        <a href="https://wp.lancs.ac.uk/vl/">
+          <figure class="image is-150x150" style="margin: 0 auto;">
+            <img src="../static/images/jun_liu.jpeg" alt="Jun Liu" style="border-radius: 50%; object-fit: cover; width: 150px; height: 150px;">
+          </figure>
+        </a>
+        <p class="title is-5" style="margin-top: 1rem;"><a href="https://wp.lancs.ac.uk/vl/">Jun Liu</a></p>
+        <p class="subtitle is-6">Lancaster University</p>
+      </div>
+
+      <div class="column is-one-quarter has-text-centered">
+        <a href="https://www.cse.msu.edu/~liuxm/index2.html">
+          <figure class="image is-150x150" style="margin: 0 auto;">
+            <img src="../static/images/xiaoming_liu.jpeg" alt="Xiaoming Liu" style="border-radius: 50%; object-fit: cover; width: 150px; height: 150px;">
+          </figure>
+        </a>
+        <p class="title is-5" style="margin-top: 1rem;"><a href="https://www.cse.msu.edu/~liuxm/index2.html">Xiaoming Liu</a></p>
+        <p class="subtitle is-6">UNC Chapel Hill</p>
+      </div>
+
+      <div class="column is-one-quarter has-text-centered">
+        <a href="https://www.cs.cmu.edu/~ftorre/">
+          <figure class="image is-150x150" style="margin: 0 auto;">
+            <img src="../static/images/fernando-torre.jpeg" alt="Fernando De la Torre" style="border-radius: 50%; object-fit: cover; width: 150px; height: 150px;">
+          </figure>
+        </a>
+        <p class="title is-5" style="margin-top: 1rem;"><a href="https://www.cs.cmu.edu/~ftorre/">Fernando De la Torre</a></p>
+        <p class="subtitle is-6">Carnegie Mellon University</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>
+        <strong>Contact:</strong> <a href="mailto:fl397@drexel.edu">fl397@drexel.edu</a>, 
+        <a href="mailto:youngjoong.kwon@emory.edu">youngjoong.kwon@emory.edu</a>,
+        <a href="mailto:chzhang@tamu.edu">chzhang@tamu.edu</a>
+      </p>
+      <p>
+        Website template borrowed from <a href="https://nerfies.github.io">Nerfies</a>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ClustrMaps visitor tracking (hidden) -->
+<script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=jIUwx1J7V3RTf0phhwSQsi9vvy4vsYmYzWrfswA-Z1Y"></script>
+
+</body>
+</html>
