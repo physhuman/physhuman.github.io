@@ -56,7 +56,7 @@ const COORGANIZERS = [
   { name: "Yu Kong", role: "Assistant Professor", aff: "Michigan State University", url: "https://www.egr.msu.edu/~yukong/", photo: "static/2027/img/yu-kong.jpg" },
   { name: "Thabo Beeler", role: "Research Director", aff: "Google", url: "https://thabobeeler.com", photo: "static/2027/img/thabo-beeler.jpg" },
   { name: "Jun Liu", role: "Professor", aff: "Lancaster University", url: "https://wp.lancs.ac.uk/vl/", photo: "static/2027/img/jun-liu.jpg" },
-  { name: "Xiaoming Liu", role: "Distinguished Professor", aff: "UNC Chapel Hill", url: "https://www.cse.msu.edu/~liuxm/index2.html", photo: "static/2027/img/xiaoming-liu.jpg" },
+  { name: "Xiaoming Liu", role: "Distinguished Professor", aff: "UNC Chapel Hill", url: "https://cs.unc.edu/person/xiaoming-liu/", photo: "static/2027/img/xiaoming-liu.jpg" },
   { name: "Fernando De la Torre", role: "Research Professor", aff: "Carnegie Mellon University", url: "https://www.cs.cmu.edu/~ftorre/", photo: "static/2027/img/fernando-de-la-torre.jpg" },
 ];
 
